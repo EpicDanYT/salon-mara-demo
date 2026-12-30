@@ -128,10 +128,10 @@ export const pricing: PriceGroup[] = [
 // ---------------------------------------------------------------
 
 export const photos = {
-  interior: { src: "/photos/interior.jpg", alt: "Salon chairs and mirrors inside Salon Mara" },
-  stylist: { src: "/photos/stylist.jpg", alt: "Stylist blow drying a short cut" },
-  portrait: { src: "/photos/portrait.jpg", alt: "Mara Osei holding a comb" },
-  shopfront: { src: "/photos/shopfront.jpg", alt: "The Salon Mara shopfront, with the salon lit up inside" },
+  interior: { src: "/photos/interior.webp", alt: "Salon chairs and mirrors inside Salon Mara" },
+  stylist: { src: "/photos/stylist.webp", alt: "Stylist blow drying a short cut" },
+  portrait: { src: "/photos/portrait.webp", alt: "Mara Osei holding a comb" },
+  shopfront: { src: "/photos/shopfront.webp", alt: "The Salon Mara shopfront, with stylists at work behind the windows and flowers by the door" },
 };
 
 // `service` links a photo to its price. `area` places it in the home page layout.
@@ -139,8 +139,8 @@ export const gallery = [
   { src: "/photos/hero.jpg", label: "Balayage", service: "Balayage", alt: "Long blonde balayage from behind", area: "col-span-2 aspect-[4/5] lg:col-span-5 lg:row-span-2 lg:aspect-auto" },
   { src: "/photos/gallery-3.jpg", label: "Cut and finish", service: "Women's cut and finish", alt: "Blonde bob being styled", area: "aspect-[3/4] lg:col-span-4 lg:aspect-auto" },
   { src: "/photos/gallery-1.jpg", label: "Waves", service: "Blow dry with curls or waves", alt: "Loose waves on brown hair", area: "aspect-[3/4] lg:col-span-3 lg:aspect-auto" },
-  { src: "/photos/gallery-6.jpg", label: "Foils", service: "Full head foils", alt: "Foils being painted onto long hair", area: "aspect-[3/4] lg:col-span-3 lg:aspect-auto" },
-  { src: "/photos/gallery-4.jpg", label: "Men's cut", service: "Men's cut", alt: "Men's haircut with a comb and scissors", area: "aspect-[3/4] lg:col-span-4 lg:aspect-auto" },
+  { src: "/photos/gallery-6.webp", label: "Foils", service: "Full head foils", alt: "Foils being painted onto long hair", area: "aspect-[3/4] lg:col-span-3 lg:aspect-auto" },
+  { src: "/photos/gallery-4.webp", label: "Men's cut", service: "Men's cut", alt: "Men's haircut with a comb and scissors", area: "aspect-[3/4] lg:col-span-4 lg:aspect-auto" },
 ];
 
 export const about = {

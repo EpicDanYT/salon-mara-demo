@@ -1,21 +1,13 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { site, shades, priceOf } from "@/content/site";
 import Lock from "./Lock";
+import { useShade } from "./useShade";
 
 /** Tapping a lock of hair changes the colours of the whole website. */
 export default function ShadeHero() {
-  const [id, setId] = useState(shades[0].id);
+  const [id, pick] = useShade();
   const shade = shades.find((s) => s.id === id) ?? shades[0];
-
-  // Coming back from another page: keep the shade that was picked.
-  useEffect(() => setId(document.documentElement.dataset.shade ?? shades[0].id), []);
-
-  function pick(next: string) {
-    setId(next);
-    document.documentElement.dataset.shade = next;
-  }
 
   return (
     <section className="grid overflow-hidden lg:min-h-[calc(100svh-7.5rem)] lg:grid-cols-[1fr_1fr]">

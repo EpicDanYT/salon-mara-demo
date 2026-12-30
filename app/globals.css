@@ -2,14 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
-/* One pair of colours per hair shade. Every ink is dark enough to read on its tint. */
+/* One set of colours per hair shade. Every ink is dark enough to read on its tint.
+   Paint is the colour of the shopfront; it is darkened by the photo underneath. */
 :root,
-[data-shade="cherry"]  { --tint: 249 199 213; --ink: 88 11 36; }
-[data-shade="copper"]  { --tint: 255 205 168; --ink: 98 30 6; }
-[data-shade="honey"]   { --tint: 255 224 138; --ink: 82 48 0; }
-[data-shade="ice"]     { --tint: 226 229 238; --ink: 40 43 66; }
-[data-shade="plum"]    { --tint: 220 200 246; --ink: 56 16 88; }
-[data-shade="espresso"] { --tint: 230 206 188; --ink: 50 24 14; }
+[data-shade="cherry"]  { --tint: 249 199 213; --ink: 88 11 36; --paint: 236 22 77; }
+[data-shade="copper"]  { --tint: 255 205 168; --ink: 98 30 6; --paint: 244 102 30; }
+[data-shade="honey"]   { --tint: 255 224 138; --ink: 82 48 0; --paint: 221 139 0; }
+[data-shade="ice"]     { --tint: 226 229 238; --ink: 40 43 66; --paint: 104 122 187; }
+[data-shade="plum"]    { --tint: 220 200 246; --ink: 56 16 88; --paint: 147 72 219; }
+[data-shade="espresso"] { --tint: 230 206 188; --ink: 50 24 14; --paint: 139 77 47; }
 
 @layer base {
   html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }

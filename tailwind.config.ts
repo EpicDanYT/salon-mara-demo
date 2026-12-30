@@ -9,6 +9,7 @@ export default {
       colors: {
         tint: "rgb(var(--tint) / <alpha-value>)",
         ink: "rgb(var(--ink) / <alpha-value>)",
+        paint: "rgb(var(--paint) / <alpha-value>)",
         paper: "#FFFDFB",
       },
       fontFamily: {
