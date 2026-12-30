@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/content/site";
+import DemoBar from "@/components/DemoBar";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 
@@ -27,49 +28,27 @@ const inter = localFont({
 });
 
 const title = `${site.name} — Hair studio in ${site.suburb}, ${site.city}`;
-const description = `${site.name} is a boutique one-chair hair studio in ${site.suburb}. Cutting, colour, balayage and treatments by ${site.stylist}.`;
+const description = `${site.name} is a small hair studio in ${site.suburb}. Cutting, colour, balayage and treatments by ${site.stylist} and team.`;
 
 export const metadata: Metadata = {
   title: { default: title, template: `%s | ${site.name}` },
   description,
+  // A made-up business should not turn up in Google results.
+  robots: { index: false, follow: true },
   openGraph: { title, description, type: "website", locale: "en_AU" },
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "HairSalon",
-  name: site.name,
-  description,
-  telephone: site.phoneE164,
-  email: site.email,
-  priceRange: "$$",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: site.address.street,
-    addressLocality: site.suburb,
-    addressRegion: "NSW",
-    postalCode: "2042",
-    addressCountry: "AU",
-  },
-  openingHoursSpecification: site.hours.map((h) => ({
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: h.day,
-    opens: h.open,
-    closes: h.close,
-  })),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-AU" className={`${fraunces.variable} ${inter.variable}`}>
+    <html lang="en-AU" data-shade="cherry" className={`${fraunces.variable} ${inter.variable}`}>
       <body>
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-clay focus:px-4 focus:py-2 focus:text-shell">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-tint">
           Skip to content
         </a>
+        <DemoBar />
         <Nav />
         {children}
         <Footer />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>
   );

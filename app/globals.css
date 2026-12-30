@@ -2,21 +2,54 @@
 @tailwind components;
 @tailwind utilities;
 
+/* One pair of colours per hair shade. Every ink is dark enough to read on its tint. */
+:root,
+[data-shade="cherry"]  { --tint: 249 199 213; --ink: 88 11 36; }
+[data-shade="copper"]  { --tint: 255 205 168; --ink: 98 30 6; }
+[data-shade="honey"]   { --tint: 255 224 138; --ink: 82 48 0; }
+[data-shade="ice"]     { --tint: 226 229 238; --ink: 40 43 66; }
+[data-shade="plum"]    { --tint: 220 200 246; --ink: 56 16 88; }
+[data-shade="espresso"] { --tint: 230 206 188; --ink: 50 24 14; }
+
 @layer base {
   html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
-  body { @apply bg-shell text-espresso font-sans; }
-  ::selection { background: #C4856A; color: #FAF8F5; }
-  :focus-visible { outline: 2px solid #C4856A; outline-offset: 4px; }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  body { @apply bg-tint text-ink font-sans text-lg leading-relaxed; transition: background-color 0.6s, color 0.6s; }
+  h1, h2, h3 { @apply font-display font-semibold; }
+  ::selection { background: rgb(var(--ink)); color: rgb(var(--tint)); }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 }
 
 @layer components {
-  .wrap { @apply mx-auto w-full max-w-[1200px] px-6 sm:px-10; }
-  .display { @apply font-display font-normal leading-[1.05] tracking-[-0.015em]; }
-  .btn { @apply inline-flex items-center justify-center rounded-full px-8 py-4 text-[15px] font-medium tracking-wide transition-colors; }
-  .btn-clay { @apply btn bg-clay text-shell hover:bg-clay-deep; }
-  .btn-outline { @apply btn border border-espresso/25 text-espresso hover:border-espresso hover:bg-espresso hover:text-shell; }
-  .eyebrow { @apply text-xs font-medium uppercase tracking-[0.18em] text-clay-deep; }
-  .lede { @apply text-lg leading-relaxed text-espresso-soft sm:text-xl; }
-  .body-text { @apply text-base leading-relaxed text-espresso-soft sm:text-lg; }
+  .edge { @apply px-5 sm:px-10; }
+  .btn { @apply inline-flex items-center justify-center rounded-full px-7 py-4 text-base font-semibold transition-colors; }
+  .btn-ink { @apply btn bg-ink text-tint hover:bg-paper hover:text-ink; }
+  .btn-line { @apply btn border-2 border-ink text-ink hover:bg-ink hover:text-tint; }
+  .btn-tint { @apply btn bg-tint text-ink hover:bg-paper; }
+  .link { @apply font-semibold underline decoration-2 underline-offset-4 hover:no-underline; }
+
+  /* A lock of hair hangs from the top of the page; the chosen one drops lower. */
+  .lock { transform: translateY(-15%); transition: transform 0.9s cubic-bezier(0.2, 1.4, 0.4, 1); }
+  .lock:hover { transform: translateY(-9%); }
+  .lock[aria-pressed="true"] { transform: none; }
+  .lock svg { transform-origin: 50% 0; }
+  .lock[aria-pressed="true"] svg { animation: sway 1.8s ease-out; }
+  @keyframes sway {
+    0% { transform: rotate(0); }
+    20% { transform: rotate(5deg); }
+    45% { transform: rotate(-3.5deg); }
+    70% { transform: rotate(1.5deg); }
+    100% { transform: rotate(0); }
+  }
+
+  /* The torn edge at the bottom of the docket. */
+  .docket {
+    --tooth: 14px;
+    padding-bottom: calc(var(--tooth) + 2rem);
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--tooth) 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

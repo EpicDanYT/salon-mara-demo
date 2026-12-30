@@ -9,10 +9,10 @@ export default function Nav() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-espresso/10 bg-shell/95 backdrop-blur">
-      <div className="wrap flex h-20 items-center justify-between">
-        <Link href="/" onClick={() => setOpen(false)} className="display text-2xl tracking-tight">
-          Salon <span className="italic text-clay-deep">Mara</span>
+    <header className="sticky top-0 z-40 bg-tint transition-colors duration-[600ms]">
+      <div className="edge flex h-20 items-center justify-between">
+        <Link href="/" onClick={() => setOpen(false)} className="font-display text-3xl font-semibold tracking-tight">
+          {site.name}
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-9 md:flex">
@@ -22,17 +22,17 @@ export default function Nav() {
               <Link
                 key={l.href}
                 href={l.href}
-                className={`text-sm tracking-wide transition-colors ${active ? "text-clay-deep" : "text-espresso-soft hover:text-espresso"}`}
+                className={`text-base font-semibold decoration-2 underline-offset-8 ${active ? "underline" : "hover:underline"}`}
               >
                 {l.label}
               </Link>
             );
           })}
-          <a href="/book/" className="btn-clay !px-6 !py-3 text-sm">Book now</a>
+          <Link href="/book/" className="btn-ink !py-3">Request an appointment</Link>
         </nav>
 
         <button
-          className="p-2 text-espresso md:hidden"
+          className="p-2 text-ink md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -45,14 +45,14 @@ export default function Nav() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-espresso/10 md:hidden">
-          <div className="wrap flex flex-col py-3">
+        <nav id="mobile-nav" aria-label="Mobile" className="border-t-2 border-ink md:hidden">
+          <div className="edge flex flex-col py-3">
             {nav.map((l) => (
-              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="py-3 text-lg">
+              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="py-2 font-display text-4xl font-semibold">
                 {l.label}
               </Link>
             ))}
-            <a href="/book/" className="btn-clay my-3 self-start">Book now</a>
+            <Link href="/book/" onClick={() => setOpen(false)} className="btn-ink my-4 self-start">Request an appointment</Link>
           </div>
         </nav>
       )}

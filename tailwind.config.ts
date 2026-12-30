@@ -1,16 +1,24 @@
 import type { Config } from "tailwindcss";
+
+// The whole site is two colours, tint and ink. Both change with the chosen hair
+// shade: see the [data-shade] rules in app/globals.css.
 export default {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./content/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        shell:  { DEFAULT: "#FAF8F5", deep: "#F1EBE4" },
-        espresso: { DEFAULT: "#1C1410", soft: "#6B5D54" },
-        clay:   { DEFAULT: "#C4856A", deep: "#A96A4F", pale: "#EADED5" },
+        tint: "rgb(var(--tint) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        paper: "#FFFDFB",
       },
       fontFamily: {
         display: ["var(--font-fraunces)", "Georgia", "serif"],
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+      },
+      fontSize: {
+        giant: ["clamp(4.25rem, 10.4vw, 11rem)", { lineHeight: "0.86", letterSpacing: "-0.045em" }],
+        big: ["clamp(2.9rem, 6.6vw, 6.75rem)", { lineHeight: "0.94", letterSpacing: "-0.035em" }],
+        mid: ["clamp(1.75rem, 3vw, 2.75rem)", { lineHeight: "1.05", letterSpacing: "-0.02em" }],
       },
     },
   },
